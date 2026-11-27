@@ -24,8 +24,8 @@ if VLM_PROVIDER == "qwen":
 else:
     VLM_API_KEY = GEMINI_API_KEY
     VLM_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-    MODEL_NAME = "gemini-2.5-flash"
-    MODEL_NAME_LITE = "gemini-2.5-flash-lite"
+    MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+    MODEL_NAME_LITE = os.environ.get("GEMINI_MODEL_LITE", "gemini-3.5-flash-lite")
 
 # Target object to search for in the scene
 target_object = ""
