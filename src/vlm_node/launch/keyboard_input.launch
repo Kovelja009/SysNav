@@ -11,7 +11,7 @@ def launch_keyboard_input_node(context):
         executable='keyboard_input',
         name='keyboard_input_node',
         output='screen',
-        prefix=['gnome-terminal -- bash -c ']
+        prefix=['xterm -T keyboard_input -fa Monospace -fs 11 -e ']
     )
     return [keyboard_node]
 
