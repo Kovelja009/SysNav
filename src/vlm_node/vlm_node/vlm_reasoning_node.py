@@ -72,14 +72,14 @@ class VLMNode(Node):
         self.anchor_object_counter = 0
 
         # Simulation room types
-        # self.room_types = ["Living Room", "Bedroom", "Kitchen", "Bathroom", "Balcony", "Garden"]
+        self.room_types = ["Living Room", "Bedroom", "Kitchen", "Bathroom", "Balcony", "Garden"]
         # Gates 4th floor room_types
         # self.room_types = ["Classroom", "Office Room", "Computer Lab", "Restroom", "Student Lounge", "Reception", "Corridor"]
         # Gates 5th floor room_types
         # self.room_types = ["Classroom", "Office Room", "Meeting Room", "Computer Lab", "Restroom", "Storage Room", "Copy Room", "Student Lounge", "Reception", "Corridor"]
         # self.room_types = ["Classroom", "Computer Lab", "Restroom", "Student Lounge", "Corridor"]
         # NSH room_types
-        self.room_types = ["Classroom", "Laboratory", "Office Room", "Meeting Room", "Computer Lab", "Restroom", "Storage Room", "Copy Room", "Student Lounge", "Reception", "Corridor"]
+        # self.room_types = ["Classroom", "Laboratory", "Office Room", "Meeting Room", "Computer Lab", "Restroom", "Storage Room", "Copy Room", "Student Lounge", "Reception", "Corridor"]
         # self.room_types = ["Office Room"]
         # CIC room_types
         # self.room_types = ["Office Room", "Meeting Room", "Open Workspace", "Interview Room", "Reception", "Print Room", "Storage Room", "Restroom"]
