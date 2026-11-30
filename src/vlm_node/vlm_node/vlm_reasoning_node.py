@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 from std_msgs.msg import String, Int32
 from vlm_node.constants import (
-    VLM_PROVIDER, VLM_API_KEY, VLM_BASE_URL, MODEL_NAME, MODEL_NAME_LITE,
+    VLM_PROVIDER, VLM_API_KEY, VLM_BASE_URL, VLM_HEADERS, MODEL_NAME, MODEL_NAME_LITE,
     target_object, spatial_condition, attribute_condition, room_condition, anchor_object,
 )
 from tare_planner.msg import RoomType, RoomEarlyStop1, VlmAnswer, ObjectType, NavigationQuery, TargetObjectInstruction, TargetObject, TargetObjectWithSpatial
@@ -48,6 +48,7 @@ class VLMNode(Node):
             self.vlm_model = OpenAI(
                 api_key=VLM_API_KEY,
                 base_url=VLM_BASE_URL,
+                default_headers=VLM_HEADERS,
             )
             self.get_logger().info(f"✅ VLM initialized ({VLM_PROVIDER})")
         except Exception as e:
