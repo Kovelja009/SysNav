@@ -17,10 +17,6 @@ def launch_semantic_mapping_node(context):
         executable='semantic_mapping_node',
         name='semantic_mapping_node',
         output='screen',
-        # The node sometimes aborts at start-up ("Cannot load symbol cudnnGetVersion") when it starts
-        # together with the rest of the stack. Started a few seconds later it works, so let launch retry.
-        respawn=True,
-        respawn_delay=5.0,
         parameters=[{
             'captioner_batch_size': 16,
             'device': 'auto',
