@@ -23,7 +23,7 @@ def launch_detection_node(context):
             'device': 'auto',
             'use_sim_time': LaunchConfiguration('use_sim_time'),
         },
-        get_package_share_directory('semantic_mapping')+'/' + "mapping_mecanum_sim" + '.yaml',
+        get_package_share_directory('semantic_mapping')+'/' + "mapping_a2_isaac_sim" + '.yaml',
         ]
     )
     return [detection_node]

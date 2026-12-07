@@ -70,8 +70,8 @@ def scan2pixels_wheelchair(laserCloud):
     
     return scan2pixels(laserCloud, L2C_PARA, CAMERA_PARA, LIDAR_PARA)
 
-def scan2pixels_mecanum_sim(laserCloud):
-    CAMERA_PARA= {"x": 0.0, "y": 0.0, "z": 0.1, "roll": -1.5707963, "pitch": 0, "yaw": -1.5707963, "hfov": 360, "vfov": 120, "width": 1920, "height": 640}  # cropped 30 degree(160 pixels) in top and  30 degree(160 pixels) in bottom 
+def scan2pixels_mecanum_sim(laserCloud, camera_z=0.1):
+    CAMERA_PARA= {"x": 0.0, "y": 0.0, "z": camera_z, "roll": -1.5707963, "pitch": 0, "yaw": -1.5707963, "hfov": 360, "vfov": 120, "width": 1920, "height": 640}  # cropped 30 degree(160 pixels) in top and  30 degree(160 pixels) in bottom 
     LIDAR_PARA= {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}
 
     lidar_offset = np.array([LIDAR_PARA["x"], LIDAR_PARA["y"], LIDAR_PARA["z"]])
@@ -131,6 +131,10 @@ def scan2pixels_mecanum_sim(laserCloud):
     laserCloud[:] = laserCloud[sort_idx]
 
     return point_pixel_idx
+
+def scan2pixels_a2_isaac_sim(laserCloud):
+    # Unitree A2 in Isaac Sim: the same panorama as mecanum_sim, with the camera 0.2 m above the sensor frame
+    return scan2pixels_mecanum_sim(laserCloud, camera_z=0.2)
 
 def scan2pixels_mecanum(laserCloud):
     CAMERA_PARA= {"x": -0.12, "y": -0.075, "z": 0.265, "roll": -1.5707963, "pitch": 0, "yaw": -1.5707963, "hfov": 360, "vfov": 120, "width": 1920, "height": 640}  # cropped 30 degree(160 pixels) in top and  30 degree(160 pixels) in bottom 
@@ -302,7 +306,7 @@ def grow_cluster_from_min(points, threshold=0.3):
 
 class CloudImageFusion:
     def __init__(self, platform):
-        self.platform_list = ['wheelchair', 'mecanum', 'mecanum_bagfile', 'mecanum_sim', 'scannet', 'diablo']
+        self.platform_list = ['wheelchair', 'mecanum', 'mecanum_bagfile', 'mecanum_sim', 'a2_isaac_sim', 'scannet', 'diablo']
 
         if platform not in self.platform_list:
             raise ValueError(f"Invalid platform: {platform}. Available platforms: {self.platform_list}")
@@ -316,12 +320,14 @@ class CloudImageFusion:
             self.scan2pixels = scan2pixels_mecanum
         elif platform == 'mecanum_sim':
             self.scan2pixels = scan2pixels_mecanum_sim
+        elif platform == 'a2_isaac_sim':
+            self.scan2pixels = scan2pixels_a2_isaac_sim
         elif platform == 'scannet':
             self.scan2pixels = scan2pixels_scannet
         elif platform == 'diablo':
             self.scan2pixels = scan2pixels_diablo
         else:
-            print(f"Invalid platform: {platform}. Available platforms: [wheelchair, mecanum, mecanum_bagfile, mecanum_sim, scannet, diablo]")
+            print(f"Invalid platform: {platform}. Available platforms: [wheelchair, mecanum, mecanum_bagfile, mecanum_sim, a2_isaac_sim, scannet, diablo]")
             raise ValueError
     
     def generate_seg_cloud(self, cloud: np.ndarray, masks, labels, confidences, R_b2w, t_b2w, image_src=None):
