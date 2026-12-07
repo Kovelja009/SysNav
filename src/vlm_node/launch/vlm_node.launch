@@ -39,7 +39,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'config',
-            default_value='vlm_config',
+            default_value='vlm_a2_isaac_sim_config',
             description='Configuration file name (without .yaml extension)'
         ),
         SetParameter(name='use_sim_time', value=use_sim_time),

@@ -1,0 +1,4 @@
+vlm_node:
+  ros__parameters:
+    platform: a2_isaac_sim
+    log_dir: logs/episode_0
