@@ -24,6 +24,7 @@
 #include <message_filters/time_synchronizer.h>
 #include <nav_msgs/msg/odometry.hpp>
 #include <rclcpp/rclcpp.hpp>
+#include <sensor_msgs/msg/compressed_image.hpp>
 #include <sensor_msgs/msg/joy.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <std_msgs/msg/bool.hpp>
@@ -347,7 +348,7 @@ private:
 
   // -------------------------------------------------------------------------------------
   // ========== ROS Subscribers ==========
-  rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr camera_image_sub_;
+  rclcpp::Subscription<sensor_msgs::msg::CompressedImage>::SharedPtr camera_image_sub_;
   rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr door_cloud_sub_;
   rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr room_mask_sub_;
   rclcpp::Subscription<tare_planner::msg::RoomNodeList>::SharedPtr room_node_list_sub_;
@@ -389,7 +390,7 @@ private:
   void RoomNodeListCallback(const tare_planner::msg::RoomNodeList::ConstSharedPtr room_node_list_msg);
   void GoalPointCallback(const geometry_msgs::msg::PointStamped::ConstSharedPtr goal_point_msg);
   void RoomMaskCallback(const sensor_msgs::msg::Image::ConstSharedPtr room_mask_msg);
-  void CameraImageCallback(const sensor_msgs::msg::Image::ConstSharedPtr msg);
+  void CameraImageCallback(const sensor_msgs::msg::CompressedImage::ConstSharedPtr msg);
   void RoomTypeCallback(const tare_planner::msg::RoomType::ConstSharedPtr msg);
   void RoomNavigationAnswerCallback(const tare_planner::msg::VlmAnswer::ConstSharedPtr msg);
   void KeyboardInputCallback(const std_msgs::msg::String::ConstSharedPtr msg);

@@ -611,8 +611,8 @@ bool SensorCoveragePlanner3D::initialize() {
       "/room_mask", 5,
       std::bind(&SensorCoveragePlanner3D::RoomMaskCallback, this,
                 std::placeholders::_1));
-  camera_image_sub_ = this->create_subscription<sensor_msgs::msg::Image>(
-      "/camera/image", 5,
+  camera_image_sub_ = this->create_subscription<sensor_msgs::msg::CompressedImage>(
+      "/camera/image/compressed", 5,
       std::bind(&SensorCoveragePlanner3D::CameraImageCallback, this,
                 std::placeholders::_1));
   room_type_sub_ = this->create_subscription<tare_planner::msg::RoomType>(
@@ -761,7 +761,7 @@ void SensorCoveragePlanner3D::StateEstimationCallback(
 }
 
 void SensorCoveragePlanner3D::CameraImageCallback(
-    const sensor_msgs::msg::Image::ConstSharedPtr camera_image_msg)
+    const sensor_msgs::msg::CompressedImage::ConstSharedPtr camera_image_msg)
 {
   if (!initialized_)
   {

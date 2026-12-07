@@ -30,7 +30,7 @@ from rclpy.time import Time
 
 # ========== ROS2 Messages ==========
 from cv_bridge import CvBridge
-from sensor_msgs.msg import Image
+from sensor_msgs.msg import CompressedImage, Image
 
 # ========== Custom Messages ==========
 from tare_planner.msg import DetectionResult
@@ -93,8 +93,8 @@ class DetectNode(Node):
 
         # ROS2 subscriptions and publishers
         self.rgb_sub = self.create_subscription(
-            Image,
-            '/camera/image',
+            CompressedImage,
+            '/camera/image/compressed',
             self.image_callback,
             10,
             # qos_profile=QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT),
@@ -158,7 +158,7 @@ class DetectNode(Node):
 
         start_time = time.time()
 
-        cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
+        cv_image = self.bridge.compressed_imgmsg_to_cv2(msg, desired_encoding='bgr8')
         det_stamp = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
         self.detection_processing(cv_image, det_stamp)
 

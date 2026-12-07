@@ -1,6 +1,7 @@
 # SysNav for the Unitree A2 simulated in Isaac Sim. Isaac publishes /registered_scan, /state_estimation and
-# /camera/image and walks the robot on /cmd_vel, so this is system_simulation_with_exploration_planner.launch
-# without the Unity pieces (TCP endpoint, image republisher, vehicle simulator) and without the joystick driver.
+# /camera/image/compressed and walks the robot on /cmd_vel, so this is
+# system_simulation_with_exploration_planner.launch without the Unity pieces (TCP endpoint, image republisher,
+# vehicle simulator) and without the joystick driver. The detector and the planner read the JPEG pictures directly.
 import os
 
 from ament_index_python.packages import get_package_share_directory
