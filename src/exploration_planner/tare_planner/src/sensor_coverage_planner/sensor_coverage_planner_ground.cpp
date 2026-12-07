@@ -64,6 +64,9 @@ void SensorCoveragePlanner3D::ReadParameters() {
   // Double
   this->declare_parameter<double>("kKeyposeCloudDwzFilterLeafSize", 0.2);
   this->declare_parameter<double>("kRushHomeDist", 10.0);
+  this->declare_parameter<double>("kCameraOffsetX", -0.12);
+  this->declare_parameter<double>("kCameraOffsetY", -0.075);
+  this->declare_parameter<double>("kCameraOffsetZ", 0.265);
   this->declare_parameter<double>("kRushRoomDist_1", 4.0);
   this->declare_parameter<double>("kRushRoomDist_2", 1.8);
   this->declare_parameter<double>("kAtHomeDistThreshold", 0.5);
@@ -231,6 +234,9 @@ void SensorCoveragePlanner3D::ReadParameters() {
   this->get_parameter("kKeyposeCloudDwzFilterLeafSize",
                       kKeyposeCloudDwzFilterLeafSize);
   this->get_parameter("kRushHomeDist", kRushHomeDist);
+  this->get_parameter("kCameraOffsetX", kCameraOffsetX);
+  this->get_parameter("kCameraOffsetY", kCameraOffsetY);
+  this->get_parameter("kCameraOffsetZ", kCameraOffsetZ);
   this->get_parameter("kRushRoomDist_1", kRushRoomDist_1);
   this->get_parameter("kRushRoomDist_2", kRushRoomDist_2);
   this->get_parameter("kAtHomeDistThreshold", kAtHomeDistThreshold);
@@ -2253,7 +2259,7 @@ void SensorCoveragePlanner3D::UpdateObjectVisibility()
         }
         Eigen::Vector3d current_viewpoint_pos(viewpoint.GetPosition().x,
                                               viewpoint.GetPosition().y,
-                                              viewpoint.GetPosition().z + 0.265); // make this to the height of the robot camera
+                                              viewpoint.GetPosition().z + kCameraOffsetZ); // make this to the height of the robot camera
         Eigen::Vector3i curr_viewpoint_voxel = planning_env_->Pos2Sub(current_viewpoint_pos);
 
         if ((current_viewpoint_pos - object_pos).norm() > rep_sensor_range)
@@ -2345,7 +2351,7 @@ void SensorCoveragePlanner3D::UpdateObjectVisibility()
 
   // check the current position visibility
   obj_score_ = 0.0;
-  Eigen::Vector3d current_pos(robot_position_.x, robot_position_.y, robot_position_.z + 0.265);
+  Eigen::Vector3d current_pos(robot_position_.x, robot_position_.y, robot_position_.z + kCameraOffsetZ);
   Eigen::Vector3i current_voxel = planning_env_->Pos2Sub(current_pos);
   // print the latest_object_node_indices size
   // RCLCPP_ERROR(this->get_logger(),
@@ -2403,7 +2409,7 @@ void SensorCoveragePlanner3D::UpdateViewpointObjectVisibility()
   representation_ns::ViewPointRep &current_viewpoint = representation_->GetViewPointRepNode(curr_viewpoint_rep_node_ind);
   Eigen::Vector3d current_viewpoint_pos(current_viewpoint.GetPosition().x,
                                         current_viewpoint.GetPosition().y,
-                                        current_viewpoint.GetPosition().z + 0.265); // make this to the height of the robot camera
+                                        current_viewpoint.GetPosition().z + kCameraOffsetZ); // make this to the height of the robot camera
   Eigen::Vector3i curr_viewpoint_voxel = planning_env_->Pos2Sub(current_viewpoint_pos);
   for (auto &id_object_pair : representation_->GetObjectNodeRepMapMutable())
   {
@@ -4115,7 +4121,7 @@ cv::Mat SensorCoveragePlanner3D::project_pcl_to_image(
   cv::Mat image_projected = image.clone();
   cv::Mat rotated_image = image.clone();
   const float PI = 3.1415926f;
-  const float camX = -0.12f, camY = -0.075f, camZ = 0.265f;
+  const float camX = kCameraOffsetX, camY = kCameraOffsetY, camZ = kCameraOffsetZ;
   const float camRoll = -1.5707963f, camPitch = 0.0f, camYaw = -1.5707963f;
   const int imageWidth = 1920;
   const int imageHeight = 640;

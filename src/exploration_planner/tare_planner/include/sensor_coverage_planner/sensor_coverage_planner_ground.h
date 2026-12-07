@@ -134,6 +134,10 @@ private:
   // Double
   double kKeyposeCloudDwzFilterLeafSize;
   double kRushHomeDist;
+  // the camera in the sensor frame [m]
+  double kCameraOffsetX;
+  double kCameraOffsetY;
+  double kCameraOffsetZ;
   double kAtHomeDistThreshold;
   double kTerrainCollisionThreshold;
   double kLookAheadDistance;
