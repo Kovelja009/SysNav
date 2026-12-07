@@ -17,7 +17,7 @@ def generate_launch_description():
 
   declare_exploration_planner_config = DeclareLaunchArgument('exploration_planner_config', default_value='a2_isaac_sim', description='')
   # height of the panorama camera above the sensor frame [m]; the mapping, VLM and planner configs hold the same value
-  declare_cameraOffsetZ = DeclareLaunchArgument('cameraOffsetZ', default_value='0.2', description='')
+  declare_cameraOffsetZ = DeclareLaunchArgument('cameraOffsetZ', default_value='0.4', description='')
   declare_checkTerrainConn = DeclareLaunchArgument('checkTerrainConn', default_value='true', description='')
 
   start_local_planner = IncludeLaunchDescription(

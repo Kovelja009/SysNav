@@ -133,8 +133,8 @@ def scan2pixels_mecanum_sim(laserCloud, camera_z=0.1):
     return point_pixel_idx
 
 def scan2pixels_a2_isaac_sim(laserCloud):
-    # Unitree A2 in Isaac Sim: the same panorama as mecanum_sim, with the camera 0.2 m above the sensor frame
-    return scan2pixels_mecanum_sim(laserCloud, camera_z=0.2)
+    # Unitree A2 in Isaac Sim: the same panorama as mecanum_sim, with the camera 0.4 m above the sensor frame
+    return scan2pixels_mecanum_sim(laserCloud, camera_z=0.4)
 
 def scan2pixels_mecanum(laserCloud):
     CAMERA_PARA= {"x": -0.12, "y": -0.075, "z": 0.265, "roll": -1.5707963, "pitch": 0, "yaw": -1.5707963, "hfov": 360, "vfov": 120, "width": 1920, "height": 640}  # cropped 30 degree(160 pixels) in top and  30 degree(160 pixels) in bottom 

@@ -31,7 +31,7 @@ tare_planner_node:
     # the panorama camera in the sensor frame [m]: straight above it
     kCameraOffsetX : 0.0
     kCameraOffsetY : 0.0
-    kCameraOffsetZ : 0.2
+    kCameraOffsetZ : 0.4
     kRushRoomDist_1 : 4.0
     kRushRoomDist_2 : 2.2
     kAtHomeDistThreshold : 0.5

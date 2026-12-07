@@ -7,9 +7,9 @@ def project_bbox3d(img, bbox3d, transform_matrix, platform='mecanum'):
     if platform == 'mecanum': # for mecanum wheel platform
         LIDAR_PARA= {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}
         CAMERA_PARA= {"x": -0.12, "y": -0.075, "z": 0.265, "roll": -1.5707963, "pitch": 0, "yaw": -1.5707963, "hfov": 360, "vfov": 120, "width": 1920, "height": 640}
-    elif platform == 'a2_isaac_sim': # for the Unitree A2 in Isaac Sim: panorama camera 0.2 m above the sensor frame
+    elif platform == 'a2_isaac_sim': # for the Unitree A2 in Isaac Sim: panorama camera 0.4 m above the sensor frame
         LIDAR_PARA= {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}
-        CAMERA_PARA= {"x": 0.0, "y": 0.0, "z": 0.2, "roll": -1.5707963, "pitch": 0, "yaw": -1.5707963, "hfov": 360, "vfov": 120, "width": 1920, "height": 640}
+        CAMERA_PARA= {"x": 0.0, "y": 0.0, "z": 0.4, "roll": -1.5707963, "pitch": 0, "yaw": -1.5707963, "hfov": 360, "vfov": 120, "width": 1920, "height": 640}
     else: # for mecanum simulation platform
         LIDAR_PARA= {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}
         CAMERA_PARA= {"x": 0.0, "y": 0.0, "z": 0.1, "roll": -1.5707963, "pitch": 0, "yaw": -1.5707963, "hfov": 360, "vfov": 120, "width": 1920, "height": 640}

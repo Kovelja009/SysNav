@@ -49,11 +49,15 @@ class DetectNode(Node):
         self.declare_parameter('device', device)
         self.declare_parameter('annotate_image', True)
         self.declare_parameter('object_file', str(self.CONFIG_DIR / 'config' / 'objects.yaml'))
+        # picture regions painted black before detection: left, top, right, bottom [pixels], four numbers a region
+        self.declare_parameter('body_mask', [0, 0, 0, 0])
 
         self.platform = self.get_parameter('platform').get_parameter_value().string_value
         self.ANNOTATE = self.get_parameter('annotate_image').get_parameter_value().bool_value
         self.grounding_score_thresh = self.get_parameter('grounding_score_thresh').get_parameter_value().double_value
         object_file_path = self.get_parameter('object_file').get_parameter_value().string_value
+        body_mask = list(self.get_parameter('body_mask').get_parameter_value().integer_array_value)
+        self.body_mask = [body_mask[i:i + 4] for i in range(0, len(body_mask), 4)]
 
         with open(object_file_path, "r") as file:
             self.object_config = yaml.safe_load(file)
@@ -159,6 +163,8 @@ class DetectNode(Node):
         start_time = time.time()
 
         cv_image = self.bridge.compressed_imgmsg_to_cv2(msg, desired_encoding='bgr8')
+        for left, top, right, bottom in self.body_mask:
+            cv_image[top:bottom, left:right] = 0
         det_stamp = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
         self.detection_processing(cv_image, det_stamp)
 

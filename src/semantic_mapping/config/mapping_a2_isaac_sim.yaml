@@ -14,6 +14,10 @@ semantic_mapping_node:
 detection_node:
   ros__parameters:
     platform: a2_isaac_sim
+    # Where the robot sees its own body in the 1920 x 640 picture: left, top, right, bottom [pixels] of each
+    # region (left corner, centre, right corner). Painted black so that the body is not detected as an object.
+    # Read off a picture with the camera 0.4 m above the sensor frame; another camera place needs new numbers.
+    body_mask: [0, 540, 240, 640,  650, 540, 1270, 640,  1680, 500, 1920, 640]
     detection_linear_state_time_bias: 0.0
     detection_angular_state_time_bias: 0.0
     image_processing_interval: 0.5
