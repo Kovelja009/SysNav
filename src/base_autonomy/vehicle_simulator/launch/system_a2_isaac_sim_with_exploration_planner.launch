@@ -1,0 +1,118 @@
+# SysNav for the Unitree A2 simulated in Isaac Sim. Isaac publishes /registered_scan, /state_estimation and
+# /camera/image and walks the robot on /cmd_vel, so this is system_simulation_with_exploration_planner.launch
+# without the Unity pieces (TCP endpoint, image republisher, vehicle simulator) and without the joystick driver.
+import os
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource, FrontendLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+
+def generate_launch_description():
+  exploration_planner_config = LaunchConfiguration('exploration_planner_config')
+  cameraOffsetZ = LaunchConfiguration('cameraOffsetZ')
+  checkTerrainConn = LaunchConfiguration('checkTerrainConn')
+
+  declare_exploration_planner_config = DeclareLaunchArgument('exploration_planner_config', default_value='a2_isaac_sim', description='')
+  # height of the panorama camera above the sensor frame [m]; the mapping, VLM and planner configs hold the same value
+  declare_cameraOffsetZ = DeclareLaunchArgument('cameraOffsetZ', default_value='0.2', description='')
+  declare_checkTerrainConn = DeclareLaunchArgument('checkTerrainConn', default_value='true', description='')
+
+  start_local_planner = IncludeLaunchDescription(
+    FrontendLaunchDescriptionSource(os.path.join(
+      get_package_share_directory('local_planner'), 'launch', 'local_planner.launch')
+    ),
+    launch_arguments={
+      'realRobot': 'false',
+      'cameraOffsetZ': cameraOffsetZ,
+    }.items()
+  )
+
+  start_terrain_analysis = IncludeLaunchDescription(
+    FrontendLaunchDescriptionSource(os.path.join(
+      get_package_share_directory('terrain_analysis'), 'launch', 'terrain_analysis.launch')
+    )
+  )
+
+  start_terrain_analysis_ext = IncludeLaunchDescription(
+    FrontendLaunchDescriptionSource(os.path.join(
+      get_package_share_directory('terrain_analysis_ext'), 'launch', 'terrain_analysis_ext.launch')
+    ),
+    launch_arguments={
+      'checkTerrainConn': checkTerrainConn,
+    }.items()
+  )
+
+  start_sensor_scan_generation = IncludeLaunchDescription(
+    FrontendLaunchDescriptionSource(os.path.join(
+      get_package_share_directory('sensor_scan_generation'), 'launch', 'sensor_scan_generation.launch')
+    )
+  )
+
+  # no world_name: there is no map file of the Isaac scene, so the "overall map" display stays empty
+  start_visualization_tools = IncludeLaunchDescription(
+    FrontendLaunchDescriptionSource(os.path.join(
+      get_package_share_directory('visualization_tools'), 'launch', 'visualization_tools.launch')
+    )
+  )
+
+  # use_boundary false: the boundary file is the outline of the Unity house
+  start_tare_planner = IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(
+      [get_package_share_directory('tare_planner'), '/explore_world_sim.launch']),
+    launch_arguments={
+      'scenario': exploration_planner_config,
+      'use_boundary': 'false',
+    }.items()
+  )
+
+  room_segmentation = IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(
+      [get_package_share_directory('tare_planner'), '/room_segmentation.launch']),
+    launch_arguments={
+      'scenario': exploration_planner_config,
+    }.items()
+  )
+
+  start_vlm_node = IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(
+      [get_package_share_directory('vlm_node'), '/vlm_node.launch'])
+  )
+
+  start_semantic_mapping_node = IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(
+      [get_package_share_directory('semantic_mapping'), '/semantic_mapping_sim.launch'])
+  )
+
+  start_detection_node = IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(
+      [get_package_share_directory('semantic_mapping'), '/detection_node.launch'])
+  )
+
+  start_keyboard_input = IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(
+      [get_package_share_directory('vlm_node'), '/keyboard_input.launch'])
+  )
+
+  ld = LaunchDescription()
+
+  ld.add_action(declare_exploration_planner_config)
+  ld.add_action(declare_cameraOffsetZ)
+  ld.add_action(declare_checkTerrainConn)
+
+  ld.add_action(start_local_planner)
+  ld.add_action(start_terrain_analysis)
+  ld.add_action(start_terrain_analysis_ext)
+  ld.add_action(start_sensor_scan_generation)
+  ld.add_action(start_visualization_tools)
+
+  ld.add_action(start_keyboard_input)
+  ld.add_action(start_detection_node)
+  ld.add_action(start_semantic_mapping_node)
+
+  ld.add_action(start_tare_planner)
+  ld.add_action(room_segmentation)
+  ld.add_action(start_vlm_node)
+
+  return ld
